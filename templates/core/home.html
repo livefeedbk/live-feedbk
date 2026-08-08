@@ -39,7 +39,7 @@
     font-weight: 300; line-height: 1.08;
     letter-spacing: -0.01em;
   }
-  .hero-title em { font-style: italic; color: var(--accent); text-shadow: var(--glow-blue); }
+  .hero-title em { font-style: italic; color: var(--accent); }
   .hero-title-row2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
   .hero-cta-block { display: flex; gap: 1rem; align-items: center; padding-bottom: 0.6rem; flex-shrink: 0; }
   .hero-kicker {
@@ -59,8 +59,8 @@
     font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
   }
   .ticker-inner span { display: inline-flex; align-items: center; gap: 4rem; }
-  .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); display: inline-block; opacity: 0.9; box-shadow: 0 0 6px var(--accent); }
-  .ticker-dot-b { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+  .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); display: inline-block; opacity: 0.7; }
+  .ticker-dot-b { background: var(--accent2); }
   @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* ── FEATURED ── */
@@ -86,7 +86,6 @@
   .featured-badge {
     position: absolute; top: 1.5rem; left: 1.5rem;
     background: var(--accent); color: var(--ink);
-    box-shadow: 0 0 18px var(--accent);
     font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
     padding: 0.4rem 0.9rem; font-weight: 400;
   }
@@ -149,7 +148,7 @@
     display: grid; grid-template-columns: 4rem 1fr; gap: 1.5rem; align-items: baseline;
   }
   .diff-statement:last-child { border-bottom: 1px solid var(--border); }
-  .diff-num { font-family: var(--display); font-size: 1rem; color: var(--accent); font-style: italic; text-shadow: var(--glow); }
+  .diff-num { font-family: var(--display); font-size: 1rem; color: var(--accent); font-style: italic; }
   .diff-statement:nth-of-type(2) .diff-num { color: var(--accent2); }
   .diff-statement-heading {
     font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem);
@@ -195,7 +194,7 @@
     font-weight: 300; line-height: 1.05;
     color: rgba(255,255,255,0.95);
   }
-  .dark-band-heading em { font-style: italic; color: var(--accent); opacity: 0.9; text-shadow: var(--glow-blue); }
+  .dark-band-heading em { font-style: italic; color: var(--accent); opacity: 0.9; }
   .dark-band-right { position: relative; z-index: 1; }
   .dark-band-body {
     font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 2;
@@ -219,7 +218,7 @@
     font-size: clamp(3.5rem, 8vw, 7rem);
     font-weight: 300; line-height: 0.92; letter-spacing: -0.02em;
   }
-  .home-contact-heading em { font-style: italic; color: var(--accent); display: block; text-shadow: var(--glow-blue); }
+  .home-contact-heading em { font-style: italic; color: var(--accent); display: block; }
   .home-contact-right {
     padding: 2rem 2rem;
     display: flex; flex-direction: column; justify-content: center; gap: 2.5rem;

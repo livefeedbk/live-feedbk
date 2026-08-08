@@ -29,14 +29,14 @@
     color: var(--muted); margin-bottom: 1.5rem;
     display: flex; align-items: center; gap: 0.8rem;
   }
-  .prod-status-line::before { content: ''; width: 1.5rem; height: 1px; background: var(--accent); box-shadow: 0 0 8px var(--accent); display: block; }
+  .prod-status-line::before { content: ''; width: 1.5rem; height: 1px; background: var(--accent); display: block; }
   .prod-title {
     font-family: var(--display);
     font-size: clamp(4rem, 9vw, 9rem);
     font-weight: 300; line-height: 0.9; letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
   }
-  .prod-title em { font-style: italic; color: var(--accent); text-shadow: var(--glow-blue); }
+  .prod-title em { font-style: italic; color: var(--accent); }
   .prod-meta-row {
     display: flex; flex-wrap: wrap; gap: 1.5rem;
     padding-top: 1.25rem; border-top: 1px solid var(--border);
@@ -76,7 +76,6 @@
     font-family: var(--display); font-size: 1.3rem; font-style: italic;
     font-weight: 300; line-height: 1.7;
     border-left: 3px solid var(--accent);
-    box-shadow: -6px 0 16px -8px var(--accent);
   }
   .prod-body-right { padding: 1.5rem 2rem; }
   .sidebar-heading {
