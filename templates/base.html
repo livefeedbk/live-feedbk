@@ -5,21 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Live Feedback{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg: #09090b;
       --surface: #141417;
-      --border: rgba(0, 234, 255, 0.22);
+      --border: rgba(0, 234, 255, 0.38);
       --text: #f1f1ee;
       --muted: #9a9aa4;
       --ink: #000000;
       --accent: #00eaff;
       --accent2: #ff2fd1;
       --accent-dim: rgba(0,234,255,0.14);
-      --display: 'Cormorant Garamond', serif;
+      --glow: 0 0 12px currentColor;
+      --display: 'Space Grotesk', sans-serif;
       --body: 'Inter', sans-serif;
     }
 
@@ -62,7 +63,7 @@
       color: var(--muted); text-decoration: none; transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--text); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; }
+    .nav-links a.active { color: var(--text); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; box-shadow: 0 1px 10px var(--accent); }
 
     /* ── SHARED ── */
     .section-label {
@@ -70,7 +71,7 @@
       color: var(--muted); margin-bottom: 1.25rem;
       display: flex; align-items: center; gap: 0.9rem;
     }
-    .section-label::before { content: ''; display: block; width: 1.8rem; height: 1px; background: var(--accent); }
+    .section-label::before { content: ''; display: block; width: 1.8rem; height: 1px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
     .btn {
       display: inline-block; padding: 0.9rem 3rem;
@@ -152,7 +153,7 @@
       color: rgba(255,255,255,0.4); font-size: 1.8rem; background: none; border: none;
       cursor: pointer; line-height: 1; transition: color 0.2s;
     }
-    .lightbox-close:hover { color: var(--accent); }
+    .lightbox-close:hover { color: var(--accent); text-shadow: var(--glow); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
