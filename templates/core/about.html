@@ -108,6 +108,32 @@
   }
   .founder-link:hover { opacity: 0.7; }
 
+  /* ── ARTISTS YOU SHOULD KNOW ── */
+  .artists-section { padding: 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+  .artists-grid {
+    margin-top: 1.5rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2.5rem;
+  }
+  .artist-card { }
+  .artist-photo {
+    aspect-ratio: 3/4; background: var(--surface); overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .artist-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .artist-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 4rem; font-weight: 300;
+    font-style: italic; color: var(--border);
+  }
+  .artist-name { font-family: var(--display); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.2rem; }
+  .artist-role {
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.6rem;
+  }
+  .artist-bio { font-size: 0.82rem; color: var(--muted); line-height: 1.75; }
+  .artist-credit { font-size: 0.62rem; color: var(--muted); opacity: 0.6; margin-top: 0.5rem; }
+
   /* ── VALUES ── */
   .about-values {
     background: var(--ink); padding: 2rem 2.5rem;
@@ -246,6 +272,29 @@
     {% endif %}
   </div>
 </section>
+
+{% if artists %}
+<section class="artists-section">
+  <p class="section-label">Artists You Should Know</p>
+  <div class="artists-grid">
+    {% for artist in artists %}
+    <div class="artist-card">
+      <div class="artist-photo">
+        {% if artist.photo %}
+          <img src="{{ artist.photo.url }}" alt="{{ artist.name }}">
+        {% else %}
+          <div class="artist-photo-placeholder">{{ artist.name|first }}</div>
+        {% endif %}
+      </div>
+      <h3 class="artist-name">{{ artist.name }}</h3>
+      {% if artist.role %}<p class="artist-role">{{ artist.role }}</p>{% endif %}
+      {% if artist.bio %}<p class="artist-bio">{{ artist.bio }}</p>{% endif %}
+      {% if artist.photo_credit %}<p class="artist-credit">Photo: {{ artist.photo_credit }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="about-values">
   <h2 class="values-heading">The<br><em>Collision</em></h2>

@@ -104,8 +104,20 @@
         <span class="contact-type-label">General</span>
         <span class="contact-type-desc">{{ contact_page.general_desc }}</span>
       </div>
+      {% if contact_page.contact_email %}
+      <div class="contact-type">
+        <span class="contact-type-label">Email</span>
+        <span class="contact-type-desc"><a href="mailto:{{ contact_page.contact_email }}" style="color: inherit;">{{ contact_page.contact_email }}</a></span>
+      </div>
+      {% endif %}
+      {% if contact_page.youtube_url %}
+      <div class="contact-type">
+        <span class="contact-type-label">Watch</span>
+        <span class="contact-type-desc"><a href="{{ contact_page.youtube_url }}" target="_blank" rel="noopener" style="color: inherit;">YouTube Channel</a></span>
+      </div>
+      {% endif %}
     </div>
-    <p class="contact-location">{{ contact_page.location }}</p>
+    {% if contact_page.location %}<p class="contact-location">{{ contact_page.location }}</p>{% endif %}
   </div>
 
   <div class="contact-right">

@@ -237,8 +237,9 @@
   (function() {
     var targets = document.querySelectorAll(
       '.featured-grid > *, .upcoming-row, .dark-band, .home-contact > *, ' +
-      '.founder-card, .about-story, .about-values, .land-ack, .about-cta, ' +
-      '.productions-section, .production-card, .contact-left, .contact-right'
+      '.founder-card, .about-story, .about-values, .about-cta, ' +
+      '.productions-section, .production-card, .contact-left, .contact-right, ' +
+      '.diff-statement, .idea-section > *, .artist-card'
     );
     if (!targets.length || !window.IntersectionObserver) return;
     targets.forEach(function(el) {

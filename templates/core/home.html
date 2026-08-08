@@ -42,6 +42,11 @@
   .hero-title em { font-style: italic; color: var(--accent); }
   .hero-title-row2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
   .hero-cta-block { display: flex; gap: 1rem; align-items: center; padding-bottom: 0.6rem; flex-shrink: 0; }
+  .hero-kicker {
+    font-family: var(--display); font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--muted);
+    margin-top: 1rem; max-width: 640px;
+  }
 
   /* ── TICKER ── */
   .ticker {
@@ -132,6 +137,34 @@
   .upcoming-arrow { color: var(--muted); font-size: 1rem; transition: transform 0.2s; }
   .upcoming-row:hover .upcoming-arrow { transform: translateX(4px); color: var(--text); }
 
+  /* ── WHAT MAKES IT DIFFERENT ── */
+  .diff-section { padding: 2rem 2rem; border-bottom: 1px solid var(--border); }
+  .diff-heading {
+    font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.1; margin: 0.75rem 0 2.5rem;
+  }
+  .diff-statement {
+    padding: 2rem 0; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 4rem 1fr; gap: 1.5rem; align-items: baseline;
+  }
+  .diff-statement:last-child { border-bottom: 1px solid var(--border); }
+  .diff-num { font-family: var(--display); font-size: 1rem; color: var(--accent); font-style: italic; }
+  .diff-statement-heading {
+    font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300; margin-bottom: 0.5rem;
+  }
+  .diff-statement-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; max-width: 520px; }
+
+  /* ── THE LIVE FEEDBACK IDEA ── */
+  .idea-section { padding: 2rem 2rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .idea-heading {
+    font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-weight: 300; line-height: 1.1; margin: 0.75rem 0 1.5rem;
+  }
+  .idea-body { font-size: 1rem; color: var(--muted); line-height: 1.9; max-width: 560px; }
+  .idea-body p { margin-bottom: 0.6rem; }
+  .idea-actions { margin-top: 2rem; }
+
   /* ── DARK BAND ── */
   .dark-band {
     background: var(--ink); color: var(--text);
@@ -214,6 +247,8 @@
     .upcoming-row { grid-template-columns: 3rem 1fr auto; }
     .upcoming-details { display: none; }
     .upcoming-row:hover { padding-left: 0.75rem; }
+    .diff-section, .idea-section { padding: 4rem 1.5rem; }
+    .diff-statement { grid-template-columns: 1fr; gap: 0.5rem; }
     .dark-band { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
     .home-contact { grid-template-columns: 1fr; }
     .home-contact-left { padding: 5rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
@@ -238,6 +273,7 @@
         <a href="/productions/" class="btn">View Editions</a>
       </div>
     </div>
+    {% if homepage.hero_kicker %}<p class="hero-kicker">{{ homepage.hero_kicker }}</p>{% endif %}
   </div>
 </section>
 
@@ -315,6 +351,45 @@
   </div>
 </section>
 {% endif %}
+
+<!-- WHAT MAKES IT DIFFERENT -->
+<section class="diff-section">
+  <p class="section-label">What Makes It Different</p>
+  <h2 class="diff-heading">{{ homepage.diff_heading }}</h2>
+  <div class="diff-statement">
+    <span class="diff-num">01</span>
+    <div>
+      <h3 class="diff-statement-heading">{{ homepage.stmt1_heading }}</h3>
+      <p class="diff-statement-text">{{ homepage.stmt1_text }}</p>
+    </div>
+  </div>
+  <div class="diff-statement">
+    <span class="diff-num">02</span>
+    <div>
+      <h3 class="diff-statement-heading">{{ homepage.stmt2_heading }}</h3>
+      <p class="diff-statement-text">{{ homepage.stmt2_text }}</p>
+    </div>
+  </div>
+  <div class="diff-statement">
+    <span class="diff-num">03</span>
+    <div>
+      <h3 class="diff-statement-heading">{{ homepage.stmt3_heading }}</h3>
+      <p class="diff-statement-text">{{ homepage.stmt3_text }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE LIVE FEEDBACK IDEA -->
+<section class="idea-section">
+  <p class="section-label">The Live Feedback Idea</p>
+  <h2 class="idea-heading">{{ homepage.idea_heading }}</h2>
+  <div class="idea-body">{{ homepage.idea_body|linebreaks }}</div>
+  {% if homepage.idea_button_text %}
+  <div class="idea-actions">
+    <a href="{{ homepage.idea_button_url|default:'/about/' }}" class="btn">{{ homepage.idea_button_text }}</a>
+  </div>
+  {% endif %}
+</section>
 
 <!-- DARK BAND -->
 <section class="dark-band">

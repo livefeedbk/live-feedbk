@@ -1,6 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
-from .models import Production, ContactMessage, Founder, HomePage, HomePhoto, AboutPage, ContactPage
+from .models import Production, ContactMessage, Founder, HomePage, HomePhoto, AboutPage, ContactPage, Artist
 from .forms import ContactForm
 
 
@@ -30,8 +30,9 @@ def production_detail(request, slug):
 
 def about(request):
     founders = Founder.objects.all()
+    artists = Artist.objects.all()
     about_page = AboutPage.get()
-    return render(request, 'core/about.html', {'founders': founders, 'about_page': about_page})
+    return render(request, 'core/about.html', {'founders': founders, 'artists': artists, 'about_page': about_page})
 
 
 def contact(request):
