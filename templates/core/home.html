@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}The Hole Studio — Contemporary Dance &amp; Theatre, Toronto{% endblock %}
+{% block title %}Live Feedback — An Audio-Visual Experiment{% endblock %}
 
 {% block extra_css %}
   /* ── HERO ── */
@@ -35,12 +35,11 @@
   }
   .hero-title {
     font-family: var(--display);
-    font-size: clamp(3.5rem, 10vw, 9rem);
-    font-weight: 300; line-height: 0.9;
-    letter-spacing: -0.02em;
-    display: flex; flex-wrap: wrap; gap: 0 0.25em;
+    font-size: clamp(2.6rem, 6.2vw, 5.5rem);
+    font-weight: 300; line-height: 1.08;
+    letter-spacing: -0.01em;
   }
-  .hero-title .o { }
+  .hero-title em { font-style: italic; color: var(--accent); }
   .hero-title-row2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
   .hero-cta-block { display: flex; gap: 1rem; align-items: center; padding-bottom: 0.6rem; flex-shrink: 0; }
 
@@ -73,6 +72,12 @@
   }
   .featured-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
   .featured-cover:hover img { transform: scale(1.04); }
+  .featured-cover-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 7rem; font-weight: 300;
+    font-style: italic; color: var(--border);
+  }
   .featured-badge {
     position: absolute; top: 1.5rem; left: 1.5rem;
     background: var(--accent); color: var(--ink);
@@ -129,7 +134,8 @@
 
   /* ── DARK BAND ── */
   .dark-band {
-    background: var(--ink); color: var(--bg);
+    background: var(--ink); color: var(--text);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
     padding: 2rem 2rem;
     display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
     position: relative; overflow: hidden;
@@ -226,10 +232,10 @@
   <div class="hero-title-block">
     <div class="hero-title-row2">
       <h1 class="hero-title">
-        <span>the–</span><span>hOle</span><span>–studio</span>
+        Sound becomes <em>image</em>. Light becomes part of the performance.
       </h1>
       <div class="hero-cta-block">
-        <a href="/productions/" class="btn">View Productions</a>
+        <a href="/productions/" class="btn">View Editions</a>
       </div>
     </div>
   </div>
@@ -239,10 +245,10 @@
 <div class="ticker" aria-hidden="true">
   <div class="ticker-inner">
     <span>
-      The Chairs &nbsp;<span class="ticker-dot"></span>&nbsp; Boundaries of Bodies &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Edge-Raw &nbsp;<span class="ticker-dot"></span>&nbsp; Festival d'Automne &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Th&eacute;&acirc;tre de la Ville &nbsp;<span class="ticker-dot"></span>&nbsp; SummerWorks &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Contemporary Performance &nbsp;<span class="ticker-dot"></span>&nbsp; Toronto &mdash; Paris &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp;
+      Sound &nbsp;<span class="ticker-dot"></span>&nbsp; Light &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Image &nbsp;<span class="ticker-dot"></span>&nbsp; Performance &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Made to Exist Once &nbsp;<span class="ticker-dot"></span>&nbsp; Live Feedback &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Never Repeated &nbsp;<span class="ticker-dot"></span>&nbsp; Collision &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp;
     </span>
     <span>
-      The Chairs &nbsp;<span class="ticker-dot"></span>&nbsp; Boundaries of Bodies &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Edge-Raw &nbsp;<span class="ticker-dot"></span>&nbsp; Festival d'Automne &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Th&eacute;&acirc;tre de la Ville &nbsp;<span class="ticker-dot"></span>&nbsp; SummerWorks &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Contemporary Performance &nbsp;<span class="ticker-dot"></span>&nbsp; Toronto &mdash; Paris &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp;
+      Sound &nbsp;<span class="ticker-dot"></span>&nbsp; Light &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Image &nbsp;<span class="ticker-dot"></span>&nbsp; Performance &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Made to Exist Once &nbsp;<span class="ticker-dot"></span>&nbsp; Live Feedback &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Never Repeated &nbsp;<span class="ticker-dot"></span>&nbsp; Collision &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp;
     </span>
   </div>
 </div>
@@ -255,12 +261,8 @@
     <div class="featured-cover">
       {% if featured.cover_image %}
         <img src="{{ featured.cover_image.url }}" alt="{{ featured.title }}">
-      {% elif featured.slug == 'the-chairs' %}
-        <img src="{% static 'core/img/demo/cover_threshold.jpg' %}" alt="{{ featured.title }}">
-      {% elif featured.slug == 'boundaries-of-bodies' %}
-        <img src="{% static 'core/img/demo/cover_body_archive.jpg' %}" alt="{{ featured.title }}">
       {% else %}
-        <img src="{% static 'core/img/demo/cover_unground.jpg' %}" alt="{{ featured.title }}">
+        <div class="featured-cover-placeholder">F</div>
       {% endif %}
       <span class="featured-badge">{{ featured.get_status_display }}</span>
     </div>
@@ -283,22 +285,17 @@
 </section>
 {% endif %}
 
+{% if strip_photos %}
 <!-- PHOTO STRIP -->
 <div class="photo-strip" aria-hidden="true">
-  {% if strip_photos %}
     {% for photo in strip_photos %}
     <div class="strip-item">
       <img src="{{ photo.image.url }}" alt="">
       {% if photo.caption %}<span class="strip-caption">{{ photo.caption }}</span>{% endif %}
     </div>
     {% endfor %}
-  {% else %}
-    <div class="strip-item"><img src="{% static 'core/img/demo/strip_1.jpg' %}" alt=""></div>
-    <div class="strip-item"><img src="{% static 'core/img/demo/strip_2.jpg' %}" alt=""></div>
-    <div class="strip-item"><img src="{% static 'core/img/demo/strip_3.jpg' %}" alt=""></div>
-    <div class="strip-item"><img src="{% static 'core/img/demo/strip_4.jpg' %}" alt=""></div>
-  {% endif %}
 </div>
+{% endif %}
 
 <!-- UPCOMING LIST -->
 {% if upcoming.count > 1 %}
@@ -327,7 +324,7 @@
       {{ homepage.dark_band_body|linebreaks }}
     </div>
     <div style="margin-top: 2.5rem;">
-      <a href="/about/" class="btn-inv">About the Company</a>
+      <a href="/about/" class="btn-inv">About Amir Parsa</a>
     </div>
   </div>
 </section>

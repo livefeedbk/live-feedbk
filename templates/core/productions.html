@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Productions — The Hole Studio{% endblock %}
+{% block title %}Editions — Live Feedback{% endblock %}
 
 {% block extra_css %}
   .page-header {
@@ -108,10 +108,9 @@
 {% block content %}
 
 <header class="page-header">
-  <h1 class="page-title">Pro<em>duc</em><br>tions</h1>
+  <h1 class="page-title">Ed<em>iti</em>ons</h1>
   <p class="page-header-sub">
-    Three productions since 2024 — performed at Luminato Festival, Harbourfront Centre, and Factory Theatre.
-    A new work, <em>Threshold</em>, premieres September 2026.
+    Live Feedback appears in different spaces and different times. Each edition is made to exist once — no two nights alike.
   </p>
 </header>
 
@@ -125,9 +124,7 @@
         {% if p.cover_image %}
           <img src="{{ p.cover_image.url }}" alt="{{ p.title }}">
         {% else %}
-          {% if p.slug == 'threshold' %}<img src="{% static 'core/img/demo/cover_threshold.jpg' %}" alt="{{ p.title }}">
-          {% elif p.slug == 'body-archive' %}<img src="{% static 'core/img/demo/cover_body_archive.jpg' %}" alt="{{ p.title }}">
-          {% else %}<img src="{% static 'core/img/demo/cover_unground.jpg' %}" alt="{{ p.title }}">{% endif %}
+          <div class="prod-card-placeholder">F</div>
         {% endif %}
         <span class="prod-card-badge">Upcoming</span>
       </div>
@@ -156,7 +153,7 @@
     {% endfor %}
   </div>
   {% else %}
-  <p class="empty-state">No past productions yet.</p>
+  <p class="empty-state">No past editions yet.</p>
   {% endif %}
 </section>
 

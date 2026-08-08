@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}About — the– hOle –studio{% endblock %}
+{% block title %}About — Live Feedback{% endblock %}
 
 {% block extra_css %}
   /* ── HEADER ── */
@@ -74,12 +74,11 @@
 
   /* ── FOUNDERS ── */
   .founders { border-bottom: 1px solid var(--border); }
-  .founders-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .founders-grid { display: grid; grid-template-columns: 1fr; }
   .founder-card {
-    padding: 1.25rem 2rem;
-    border-right: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    max-width: 340px; margin: 0 auto;
   }
-  .founder-card:last-child { border-right: none; }
   .founder-photo {
     aspect-ratio: 3/4; background: var(--surface); overflow: hidden;
     margin-bottom: 1.25rem;
@@ -188,7 +187,7 @@
 <header class="about-header">
   <div class="about-header-left">
     <p class="section-label" style="margin-bottom: auto;">About</p>
-    <h1 class="about-title">The<br><em>Hole</em></h1>
+    <h1 class="about-title">Amir<br><em>Parsa</em></h1>
   </div>
   <div class="about-header-right">
     <blockquote class="about-header-quote">{{ about_page.header_quote }}</blockquote>
@@ -212,15 +211,10 @@
     </div>
   </div>
   <div class="about-story-body">
-    <p class="section-label">Who We Are</p>
+    <p class="section-label">The Practice</p>
     <div class="story-text">{{ about_page.story_body|linebreaks }}</div>
   </div>
 </section>
-
-<div class="land-ack">
-  <p class="section-label">Land Acknowledgement</p>
-  <p class="land-ack-text">{{ about_page.land_acknowledgement }}</p>
-</div>
 
 <section class="founders">
   <div class="founders-grid">
@@ -230,10 +224,8 @@
         <div class="founder-photo">
           {% if founder.photo %}
             <img src="{{ founder.photo.url }}" alt="{{ founder.name }}">
-          {% elif founder.order == 0 %}
-            <img src="{% static 'core/img/demo/founder_negar.jpg' %}" alt="{{ founder.name }}">
           {% else %}
-            <img src="{% static 'core/img/demo/founder_jaber.jpg' %}" alt="{{ founder.name }}">
+            <div class="founder-photo-placeholder">A</div>
           {% endif %}
         </div>
         <h2 class="founder-name">{{ founder.name }}</h2>
@@ -246,23 +238,17 @@
       {% endfor %}
     {% else %}
       <div class="founder-card">
-        <div class="founder-photo"><img src="{% static 'core/img/demo/founder_negar.jpg' %}" alt="Negar Nemati"></div>
-        <h2 class="founder-name">Negar Nemati</h2>
-        <p class="founder-role">Co-Founder &amp; Costume Designer</p>
-        <p class="founder-bio">Award-winning Iranian-Canadian costume designer working across film, theatre, and performance.</p>
-      </div>
-      <div class="founder-card">
-        <div class="founder-photo"><img src="{% static 'core/img/demo/founder_jaber.jpg' %}" alt="Jaber Ramezan"></div>
-        <h2 class="founder-name">Jaber Ramezan</h2>
-        <p class="founder-role">Co-Founder &amp; Artistic Director</p>
-        <p class="founder-bio">Iranian-born playwright, director, and choreographer based in Toronto.</p>
+        <div class="founder-photo"><div class="founder-photo-placeholder">A</div></div>
+        <h2 class="founder-name">Amir Parsa</h2>
+        <p class="founder-role">Lighting Designer &amp; Artist</p>
+        <p class="founder-bio">Creator of Live Feedback, an experimental audio-visual space where sound, light, image, and performance are allowed to collide.</p>
       </div>
     {% endif %}
   </div>
 </section>
 
 <section class="about-values">
-  <h2 class="values-heading">Our<br><em>Approach</em></h2>
+  <h2 class="values-heading">The<br><em>Collision</em></h2>
   <div class="values-grid">
     <div class="value-item">
       <div class="value-num">01</div>
@@ -286,7 +272,7 @@
   <h2 class="about-cta-heading">{{ about_page.cta_heading }}</h2>
   <div class="about-cta-actions">
     <a href="{% url 'contact' %}" class="btn">Get in Touch</a>
-    <a href="{% url 'productions' %}" class="btn-ghost">View Productions</a>
+    <a href="{% url 'productions' %}" class="btn-ghost">View Editions</a>
   </div>
 </section>
 

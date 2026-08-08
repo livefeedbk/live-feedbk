@@ -72,10 +72,10 @@ class ProductionVideo(models.Model):
 
 class HomePage(models.Model):
     logo = models.ImageField(upload_to='site/', blank=True, null=True, help_text='Nav logo image. Leave blank to use text.')
-    hero_eyebrow = models.CharField(max_length=200, default='Contemporary Dance & Theatre · Toronto, Canada')
-    hero_tagline = models.CharField(max_length=300, blank=True, default='Work that lives in the body.\nQuestions the archive refuses.')
-    dark_band_heading = models.CharField(max_length=200, default='Work that refuses to settle')
-    dark_band_body = models.TextField(blank=True, default='the– hOle –studio is an independent dance, performance, and film company founded by Iranian artists Jaber Ramezan and Negar Nemati, based in Toronto. Building on more than fifteen years of practice, the studio develops original works that move between disciplines, cultures, and performance traditions.\n\nThe studio is available for presentations, co-productions, and residencies. If you\'re a festival, presenter, or venue — we\'d like to hear from you.')
+    hero_eyebrow = models.CharField(max_length=200, default='An Audio-Visual Experiment')
+    hero_tagline = models.CharField(max_length=300, blank=True, default='An experimental audio-visual space where sound, light,\nimage, and performance come together in ways that can’t be repeated.')
+    dark_band_heading = models.CharField(max_length=200, default='Made to exist once')
+    dark_band_body = models.TextField(blank=True, default='Live Feedback is an experimental audio-visual space where sound, image, light, and performance are allowed to collide. Created by lighting designer and artist Amir Parsa, each edition unfolds live, in a different place, at a different time — and is never staged the same way twice.\n\nInterested in hosting an edition? If you’re a venue, presenter, or curious collaborator — we’d like to hear from you.')
 
     class Meta:
         verbose_name = 'Home Page'
@@ -96,33 +96,30 @@ class HomePage(models.Model):
 
 class AboutPage(models.Model):
     # Header
-    header_quote = models.CharField(max_length=300, default='"We believe that every project demands its own form."')
-    header_intro = models.TextField(blank=True, default='the– hOle –studio is an independent dance, performance, and film company founded by Iranian artists Jaber Ramezan and Negar Nemati, based in Toronto. The studio develops original works that move between disciplines, cultures, and performance traditions.')
+    header_quote = models.CharField(max_length=300, default='"Sound becomes image. Light becomes part of the performance."')
+    header_intro = models.TextField(blank=True, default='Live Feedback is an experimental audio-visual space created by lighting designer and artist Amir Parsa, where sound, image, light, and performance are allowed to collide.')
 
     # Stats
-    stat1_num   = models.CharField(max_length=20, default='15+')
-    stat1_label = models.CharField(max_length=100, default='Years of Practice')
-    stat2_num   = models.CharField(max_length=20, default='3')
-    stat2_label = models.CharField(max_length=100, default='Productions')
-    stat3_num   = models.CharField(max_length=20, default='3')
-    stat3_label = models.CharField(max_length=100, default='Countries')
+    stat1_num   = models.CharField(max_length=20, default='1×')
+    stat1_label = models.CharField(max_length=100, default='Performed, Never Repeated')
+    stat2_num   = models.CharField(max_length=20, default='∞')
+    stat2_label = models.CharField(max_length=100, default='Combinations of Light & Sound')
+    stat3_num   = models.CharField(max_length=20, default='0')
+    stat3_label = models.CharField(max_length=100, default='Two Nights Alike')
 
     # Story
-    story_body = models.TextField(blank=True, default='the– hOle –studio is an independent dance, performance, and film company founded by Iranian artists Jaber Ramezan and Negar Nemati. Building on more than fifteen years of artistic practice across theatre, dance, film, and design, the studio develops original works that move between disciplines, cultures, and performance traditions.\n\nRooted in the experimental spirit of Tehran\'s independent arts scene and shaped by international collaborations across Europe and North America, the company brings together artists, performers, filmmakers, and designers to create contemporary works for stage and screen.\n\nLed by Artistic Director Jaber Ramezan, the studio is driven by a search for new forms of performance and storytelling. Its projects emerge through research, collaboration, and experimentation, often crossing the boundaries between theatre, choreography, cinema, and visual design.')
-
-    # Land acknowledgement
-    land_acknowledgement = models.TextField(blank=True, default='the– hOle –studio acknowledges that our work takes place on the traditional territories of many Indigenous Nations, including the Wendat, the Anishinaabeg, the Mississaugas of the Credit First Nation, and the Haudenosaunee Confederacy. We recognize their enduring presence, stewardship, and relationships to this land, and we are committed to ongoing learning, respect, and meaningful dialogue.')
+    story_body = models.TextField(blank=True, default='Live Feedback is an experimental audio-visual space where sound, image, light, and performance are allowed to collide. An experimental audio-visual space where sound, light, image, and performance come together in ways that can’t be repeated.\n\nCreated by lighting designer and artist Amir Parsa, each edition of Feedback unfolds as a live, unrepeatable performance — sound becomes image, light becomes part of the performance itself, momentary and impossible to stage the same way twice.\n\nFeedback isn’t a fixed production. It’s a recurring experiment, held in different spaces, at different times, always made to exist once.')
 
     # Values
-    value1_label = models.CharField(max_length=100, default='Form First')
-    value1_text  = models.TextField(blank=True, default='We believe that every project demands its own form. Rather than working within fixed genres or disciplines, we approach creation as a process of research and discovery.')
-    value2_label = models.CharField(max_length=100, default='Memory & the Body')
-    value2_text  = models.TextField(blank=True, default='Influenced by contemporary performance, choreography, cinema, and documentary practices, we are interested in memory, spectatorship, the body, and the ways personal experience intersects with larger social and political realities.')
-    value3_label = models.CharField(max_length=100, default='International Exchange')
-    value3_text  = models.TextField(blank=True, default='Through performances, films, workshops, and artistic laboratories, the studio creates spaces for encounter, exchange, and creative risk-taking, connecting contemporary artistic voices across different geographies, disciplines, and communities.')
+    value1_label = models.CharField(max_length=100, default='One Night Only')
+    value1_text  = models.TextField(blank=True, default='Every edition of Feedback is made to exist once. Nothing is restaged, nothing is repeated — what happens in the room only happens that night.')
+    value2_label = models.CharField(max_length=100, default='Sound & Light as One')
+    value2_text  = models.TextField(blank=True, default='Sound becomes image. Light becomes part of the performance. Feedback treats sound and light as a single instrument, played live.')
+    value3_label = models.CharField(max_length=100, default='Live Collision')
+    value3_text  = models.TextField(blank=True, default='Sound, image, light, and performance are allowed to collide in real time — an experiment, not a fixed script.')
 
     # CTA
-    cta_heading = models.CharField(max_length=200, default='Interested in presenting our work?')
+    cta_heading = models.CharField(max_length=200, default='Interested in hosting an edition of Feedback?')
 
     class Meta:
         verbose_name = 'About Page'
@@ -170,11 +167,11 @@ class Founder(models.Model):
 
 
 class ContactPage(models.Model):
-    intro_text = models.TextField(blank=True, default="We're interested in hearing from presenters, festivals, venues, and press. Fill out the form and we'll get back to you shortly.")
-    booking_desc = models.TextField(blank=True, default="Festivals, venues, and presenters interested in hosting a production or commissioning new work.")
-    press_desc = models.TextField(blank=True, default="Media inquiries, interviews, and press accreditation for upcoming performances.")
-    general_desc = models.TextField(blank=True, default="Collaborations, residencies, and anything in between.")
-    location = models.CharField(max_length=200, blank=True, default="Toronto, Canada")
+    intro_text = models.TextField(blank=True, default="Live Feedback appears in different spaces and different times. If you're a venue, presenter, or curious collaborator, get in touch.")
+    booking_desc = models.TextField(blank=True, default="Venues, presenters, and spaces interested in hosting an edition of Feedback.")
+    press_desc = models.TextField(blank=True, default="Media inquiries, interviews, and press accreditation.")
+    general_desc = models.TextField(blank=True, default="Questions, collaborations, and anything else.")
+    location = models.CharField(max_length=200, blank=True, default="")
 
     class Meta:
         verbose_name = 'Contact Page'

@@ -104,11 +104,10 @@ class AboutPageAdmin(admin.ModelAdmin):
             ('stat2_num', 'stat2_label'),
             ('stat3_num', 'stat3_label'),
         ]}),
-        ('Who We Are', {'fields': ['story_body']}),
-        ('Land Acknowledgement', {'fields': ['land_acknowledgement']}),
-        ('Our Approach — Value 1', {'fields': ['value1_label', 'value1_text']}),
-        ('Our Approach — Value 2', {'fields': ['value2_label', 'value2_text']}),
-        ('Our Approach — Value 3', {'fields': ['value3_label', 'value3_text']}),
+        ('The Practice', {'fields': ['story_body']}),
+        ('The Collision — Value 1', {'fields': ['value1_label', 'value1_text']}),
+        ('The Collision — Value 2', {'fields': ['value2_label', 'value2_text']}),
+        ('The Collision — Value 3', {'fields': ['value3_label', 'value3_text']}),
         ('CTA', {'fields': ['cta_heading']}),
     ]
 

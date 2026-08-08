@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ production.title }} — The Hole Studio{% endblock %}
+{% block title %}{{ production.title }} — Live Feedback{% endblock %}
 
 {% block extra_css %}
   /* ── HERO ── */
@@ -131,7 +131,7 @@
     <div class="prod-hero-inner">
 
       <div class="prod-hero-left">
-        <a href="{% url 'productions' %}" class="prod-back">&larr; All Productions</a>
+        <a href="{% url 'productions' %}" class="prod-back">&larr; All Editions</a>
         <div class="prod-hero-title-block">
           <p class="prod-status-line">{{ production.get_status_display }}</p>
           <h1 class="prod-title">{{ production.title }}</h1>
@@ -163,9 +163,7 @@
           {% if production.cover_image %}
             <img src="{{ production.cover_image.url }}" alt="{{ production.title }}">
           {% else %}
-            {% if production.slug == 'the-chairs' %}<img src="{% static 'core/img/demo/cover_threshold.jpg' %}" alt="{{ production.title }}">
-            {% elif production.slug == 'boundaries-of-bodies' %}<img src="{% static 'core/img/demo/cover_body_archive.jpg' %}" alt="{{ production.title }}">
-            {% else %}<img src="{% static 'core/img/demo/cover_unground.jpg' %}" alt="{{ production.title }}">{% endif %}
+            <div class="prod-cover-placeholder">F</div>
           {% endif %}
         </div>
         {% if production.status == 'upcoming' %}
@@ -209,25 +207,18 @@
     </div>
   </section>
 
+  {% if production.photos.all %}
   <section class="prod-photos">
     <p class="section-label">Photos</p>
     <div class="photos-grid">
-      {% if production.photos.all %}
         {% for photo in production.photos.all %}
         <div class="photo-item" onclick="openLightbox('{{ photo.image.url }}')">
           <img src="{{ photo.image.url }}" alt="{{ photo.caption }}">
         </div>
         {% endfor %}
-      {% else %}
-        <div class="photo-item" onclick="openLightbox(this.querySelector('img').src)"><img src="{% static 'core/img/demo/gallery_1.jpg' %}" alt=""></div>
-        <div class="photo-item" onclick="openLightbox(this.querySelector('img').src)"><img src="{% static 'core/img/demo/gallery_2.jpg' %}" alt=""></div>
-        <div class="photo-item" onclick="openLightbox(this.querySelector('img').src)"><img src="{% static 'core/img/demo/gallery_3.jpg' %}" alt=""></div>
-        <div class="photo-item" onclick="openLightbox(this.querySelector('img').src)"><img src="{% static 'core/img/demo/gallery_4.jpg' %}" alt=""></div>
-        <div class="photo-item" onclick="openLightbox(this.querySelector('img').src)"><img src="{% static 'core/img/demo/gallery_5.jpg' %}" alt=""></div>
-        <div class="photo-item" onclick="openLightbox(this.querySelector('img').src)"><img src="{% static 'core/img/demo/gallery_6.jpg' %}" alt=""></div>
-      {% endif %}
     </div>
   </section>
+  {% endif %}
 
   {% if production.videos.all %}
   <section class="prod-videos">
