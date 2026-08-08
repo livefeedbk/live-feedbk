@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About — the– hOle –studio{% endblock %}
+
+{% block extra_css %}
+  /* ── HEADER ── */
+  .about-header {
+    padding-top: 5.5rem;
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: auto;
+  }
+  .about-header-left {
+    padding: 1.5rem 2.5rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border-right: 1px solid var(--border);
+  }
+  .about-title {
+    font-family: var(--display);
+    font-size: clamp(5rem, 12vw, 11rem);
+    font-weight: 300; line-height: 0.88; letter-spacing: -0.02em;
+    margin-top: auto;
+  }
+  .about-title em { font-style: italic; color: var(--accent); display: block; }
+  .about-header-right {
+    padding: 1.5rem 2.5rem;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    background: var(--surface);
+    position: relative; overflow: hidden;
+  }
+  .about-header-right > * { position: relative; z-index: 1; }
+  .about-header-quote {
+    font-family: var(--display); font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 300; font-style: italic; line-height: 1.4; color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+  .about-header-sub {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.9; max-width: 380px;
+  }
+
+  /* ── STORY ── */
+  .about-story {
+    display: grid; grid-template-columns: 280px 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-story-sidebar {
+    padding: 1.25rem 2rem; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .sidebar-stat-num {
+    font-family: var(--display); font-size: 4rem; font-weight: 300;
+    font-style: italic; line-height: 1; color: var(--accent);
+    filter: saturate(0.9) brightness(0.75);
+  }
+  .about-story-sidebar .sidebar-stat:nth-child(2) .sidebar-stat-num {
+    color: var(--accent); filter: saturate(0.85) brightness(0.9);
+  }
+  .sidebar-stat-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 0.4rem; }
+  .about-story-body { padding: 1.25rem 2rem; }
+  .story-text { font-size: 0.95rem; color: var(--muted); line-height: 2; max-width: 620px; }
+  .story-text p + p { margin-top: 1.5rem; }
+
+  /* ── LAND ACK ── */
+  .land-ack {
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .land-ack-text {
+    font-size: 0.82rem; color: var(--muted); line-height: 1.9; max-width: 700px;
+    border-left: 2px solid var(--accent); padding-left: 1.25rem;
+  }
+
+  /* ── FOUNDERS ── */
+  .founders { border-bottom: 1px solid var(--border); }
+  .founders-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .founder-card {
+    padding: 1.25rem 2rem;
+    border-right: 1px solid var(--border);
+  }
+  .founder-card:last-child { border-right: none; }
+  .founder-photo {
+    aspect-ratio: 3/4; background: var(--surface); overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .founder-photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 7rem; font-weight: 300;
+    font-style: italic; color: var(--border);
+  }
+  .founder-name {
+    font-family: var(--display); font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1; margin-bottom: 0.4rem;
+  }
+  .founder-role {
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem; border-bottom: 1px solid var(--border);
+  }
+  .founder-bio { font-size: 0.88rem; color: var(--muted); line-height: 1.9; }
+  .founder-bio p + p { margin-top: 1rem; }
+  .founder-link {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); text-decoration: none; transition: opacity 0.2s;
+  }
+  .founder-link:hover { opacity: 0.7; }
+
+  /* ── VALUES ── */
+  .about-values {
+    background: var(--ink); padding: 2rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .about-values::before {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      rgba(255,255,255,0.065) 28px,
+      rgba(255,255,255,0.065) 29px
+    );
+    animation: stripe-flow 4s linear infinite;
+  }
+  .about-values > * { position: relative; z-index: 1; }
+  .values-heading {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 300; line-height: 1.05;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 1.5rem;
+  }
+  .values-heading em { font-style: italic; color: var(--accent); opacity: 0.85; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .value-item {
+    padding: 1.25rem; border-left: 1px solid rgba(255,255,255,0.1);
+  }
+  .value-item:first-child { border-left: none; }
+  .value-num {
+    font-family: var(--display); font-size: 3rem; font-weight: 300;
+    font-style: italic; color: var(--accent); opacity: 0.6; line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .value-item:nth-child(2) .value-num { color: var(--accent); }
+  .value-label {
+    font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-bottom: 0.75rem;
+  }
+  .value-text { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+  /* ── CTA ── */
+  .about-cta {
+    padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 4rem; flex-wrap: wrap;
+  }
+  .about-cta-heading {
+    font-family: var(--display); font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .about-cta-heading em { font-style: italic; color: var(--muted); }
+  .about-cta-actions { display: flex; gap: 1rem; flex-shrink: 0; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .about-header { grid-template-columns: 1fr; min-height: auto; }
+    .about-header-left { padding: 3rem 1.5rem; min-height: 55vw; }
+    .about-header-right { padding: 3rem 1.5rem; border-top: 1px solid var(--border); }
+    .about-story { grid-template-columns: 1fr; }
+    .about-story-sidebar { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; gap: 2rem; }
+    .about-story-body { padding: 3rem 1.5rem; }
+    .land-ack { padding: 2rem 1.5rem; }
+    .founders-grid { grid-template-columns: 1fr; }
+    .founder-card { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 1.5rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .value-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding: 2rem 1.5rem; }
+    .value-item:first-child { border-top: none; }
+    .about-cta { padding: 4rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    .about-values { padding: 4rem 1.5rem; }
+  }
+{% endblock %}
+
+{% block content %}
+
+<header class="about-header">
+  <div class="about-header-left">
+    <p class="section-label" style="margin-bottom: auto;">About</p>
+    <h1 class="about-title">The<br><em>Hole</em></h1>
+  </div>
+  <div class="about-header-right">
+    <blockquote class="about-header-quote">{{ about_page.header_quote }}</blockquote>
+    <p class="about-header-sub">{{ about_page.header_intro }}</p>
+  </div>
+</header>
+
+<section class="about-story">
+  <div class="about-story-sidebar">
+    <div class="sidebar-stat">
+      <div class="sidebar-stat-num">{{ about_page.stat1_num }}</div>
+      <div class="sidebar-stat-label">{{ about_page.stat1_label }}</div>
+    </div>
+    <div class="sidebar-stat">
+      <div class="sidebar-stat-num">{{ about_page.stat2_num }}</div>
+      <div class="sidebar-stat-label">{{ about_page.stat2_label }}</div>
+    </div>
+    <div class="sidebar-stat">
+      <div class="sidebar-stat-num">{{ about_page.stat3_num }}</div>
+      <div class="sidebar-stat-label">{{ about_page.stat3_label }}</div>
+    </div>
+  </div>
+  <div class="about-story-body">
+    <p class="section-label">Who We Are</p>
+    <div class="story-text">{{ about_page.story_body|linebreaks }}</div>
+  </div>
+</section>
+
+<div class="land-ack">
+  <p class="section-label">Land Acknowledgement</p>
+  <p class="land-ack-text">{{ about_page.land_acknowledgement }}</p>
+</div>
+
+<section class="founders">
+  <div class="founders-grid">
+    {% if founders %}
+      {% for founder in founders %}
+      <div class="founder-card">
+        <div class="founder-photo">
+          {% if founder.photo %}
+            <img src="{{ founder.photo.url }}" alt="{{ founder.name }}">
+          {% elif founder.order == 0 %}
+            <img src="{% static 'core/img/demo/founder_negar.jpg' %}" alt="{{ founder.name }}">
+          {% else %}
+            <img src="{% static 'core/img/demo/founder_jaber.jpg' %}" alt="{{ founder.name }}">
+          {% endif %}
+        </div>
+        <h2 class="founder-name">{{ founder.name }}</h2>
+        <p class="founder-role">{{ founder.role }}</p>
+        <div class="founder-bio">{{ founder.bio|linebreaks }}</div>
+        {% if founder.website %}
+        <a href="{{ founder.website }}" class="founder-link" target="_blank" rel="noopener">Website ↗</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="founder-card">
+        <div class="founder-photo"><img src="{% static 'core/img/demo/founder_negar.jpg' %}" alt="Negar Nemati"></div>
+        <h2 class="founder-name">Negar Nemati</h2>
+        <p class="founder-role">Co-Founder &amp; Costume Designer</p>
+        <p class="founder-bio">Award-winning Iranian-Canadian costume designer working across film, theatre, and performance.</p>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo"><img src="{% static 'core/img/demo/founder_jaber.jpg' %}" alt="Jaber Ramezan"></div>
+        <h2 class="founder-name">Jaber Ramezan</h2>
+        <p class="founder-role">Co-Founder &amp; Artistic Director</p>
+        <p class="founder-bio">Iranian-born playwright, director, and choreographer based in Toronto.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="about-values">
+  <h2 class="values-heading">Our<br><em>Approach</em></h2>
+  <div class="values-grid">
+    <div class="value-item">
+      <div class="value-num">01</div>
+      <p class="value-label">{{ about_page.value1_label }}</p>
+      <p class="value-text">{{ about_page.value1_text }}</p>
+    </div>
+    <div class="value-item">
+      <div class="value-num">02</div>
+      <p class="value-label">{{ about_page.value2_label }}</p>
+      <p class="value-text">{{ about_page.value2_text }}</p>
+    </div>
+    <div class="value-item">
+      <div class="value-num">03</div>
+      <p class="value-label">{{ about_page.value3_label }}</p>
+      <p class="value-text">{{ about_page.value3_text }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta">
+  <h2 class="about-cta-heading">{{ about_page.cta_heading }}</h2>
+  <div class="about-cta-actions">
+    <a href="{% url 'contact' %}" class="btn">Get in Touch</a>
+    <a href="{% url 'productions' %}" class="btn-ghost">View Productions</a>
+  </div>
+</section>
+
+{% endblock %}

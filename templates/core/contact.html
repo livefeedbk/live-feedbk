@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — The Hole Studio{% endblock %}
+
+{% block extra_css %}
+  .contact-page {
+    padding-top: 5.5rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: auto;
+  }
+
+  /* ── LEFT ── */
+  .contact-left {
+    padding: 1.5rem 2rem;
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--border);
+  }
+  .contact-title {
+    font-family: var(--display);
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-weight: 300; line-height: 0.9; letter-spacing: -0.02em;
+    margin-top: 1rem; margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--muted); display: block; }
+  .contact-intro {
+    font-size: 0.92rem; color: var(--muted); line-height: 1.9; max-width: 400px;
+    margin-bottom: 2rem;
+  }
+  .contact-types { display: flex; flex-direction: column; gap: 0; margin-top: auto; }
+  .contact-type {
+    padding: 1rem 0; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 100px 1fr; gap: 1.5rem; align-items: start;
+  }
+  .contact-type:last-child { border-bottom: 1px solid var(--border); }
+  .contact-type-label {
+    font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--muted); padding-top: 0.2rem;
+  }
+  .contact-type-desc { font-size: 0.85rem; color: var(--text); line-height: 1.7; }
+  .contact-location {
+    margin-top: 3rem;
+    font-size: 0.68rem; letter-spacing: 0.12em; color: var(--muted);
+  }
+
+  /* ── RIGHT ── */
+  .contact-right {
+    padding: 1.5rem 2rem;
+    background: var(--surface);
+    display: flex; flex-direction: column;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.6rem; }
+  .form-label {
+    font-size: 0.58rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted);
+  }
+  .form-input, .form-select, .form-textarea {
+    background: transparent;
+    border: none; border-bottom: 1px solid var(--border);
+    padding: 0.8rem 0;
+    font-family: var(--body); font-size: 0.95rem; font-weight: 300;
+    color: var(--text); outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--text); }
+  .form-textarea { resize: vertical; min-height: 130px; }
+  .form-select { cursor: pointer; appearance: none; -webkit-appearance: none; }
+  .form-select-wrap { position: relative; }
+  .form-select-wrap::after {
+    content: '↓'; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    font-size: 0.8rem; color: var(--muted); pointer-events: none;
+  }
+  .form-error { font-size: 0.72rem; color: #b00; margin-top: 0.25rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .form-submit { margin-top: 0.5rem; }
+
+  @media (max-width: 900px) {
+    .contact-page { grid-template-columns: 1fr; }
+    .contact-left { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .contact-right { padding: 3rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; gap: 2rem; }
+  }
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-page">
+
+  <div class="contact-left">
+    <p class="section-label">Contact</p>
+    <h1 class="contact-title">Get<br>in<br><em>Touch</em></h1>
+    <p class="contact-intro">{{ contact_page.intro_text }}</p>
+    <div class="contact-types">
+      <div class="contact-type">
+        <span class="contact-type-label">Booking</span>
+        <span class="contact-type-desc">{{ contact_page.booking_desc }}</span>
+      </div>
+      <div class="contact-type">
+        <span class="contact-type-label">Press</span>
+        <span class="contact-type-desc">{{ contact_page.press_desc }}</span>
+      </div>
+      <div class="contact-type">
+        <span class="contact-type-label">General</span>
+        <span class="contact-type-desc">{{ contact_page.general_desc }}</span>
+      </div>
+    </div>
+    <p class="contact-location">{{ contact_page.location }}</p>
+  </div>
+
+  <div class="contact-right">
+    <p class="section-label">Send a Message</p>
+    <form class="contact-form" method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="id_name">Name</label>
+          <input class="form-input" type="text" name="name" id="id_name"
+                 value="{{ form.name.value|default:'' }}" placeholder="Your name" required>
+          {% if form.name.errors %}<span class="form-error">{{ form.name.errors.0 }}</span>{% endif %}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="id_email">Email</label>
+          <input class="form-input" type="email" name="email" id="id_email"
+                 value="{{ form.email.value|default:'' }}" placeholder="your@email.com" required>
+          {% if form.email.errors %}<span class="form-error">{{ form.email.errors.0 }}</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_subject">Inquiry Type</label>
+        <div class="form-select-wrap">
+          <select class="form-select" name="subject" id="id_subject">
+            {% for value, label in form.fields.subject.choices %}
+            <option value="{{ value }}" {% if form.subject.value == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {% if form.subject.errors %}<span class="form-error">{{ form.subject.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_message">Message</label>
+        <textarea class="form-textarea" name="message" id="id_message"
+                  placeholder="Tell us about your project or inquiry..." required>{{ form.message.value|default:'' }}</textarea>
+        {% if form.message.errors %}<span class="form-error">{{ form.message.errors.0 }}</span>{% endif %}
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn">Send Message</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+{% endblock %}
