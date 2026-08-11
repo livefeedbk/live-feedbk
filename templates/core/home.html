@@ -14,23 +14,9 @@
   }
   /* hero lets body dot pattern show through — no extra ::before needed */
   .hero::before { display: none; }
-  .hero-top {
-    position: relative; z-index: 1;
-    display: flex; justify-content: space-between; align-items: flex-start;
-    padding-top: 1rem; padding-bottom: 0.75rem;
-  }
-  .hero-eyebrow {
-    font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--muted); line-height: 1.8;
-  }
-  .hero-tagline {
-    font-size: 0.82rem; color: var(--muted); line-height: 1.8;
-    max-width: 300px; text-align: right;
-  }
   .hero-title-block {
     position: relative; z-index: 1;
     padding-bottom: 1.5rem;
-    border-top: 1px solid var(--border);
     padding-top: 1.25rem;
   }
   .hero-title {
@@ -41,27 +27,11 @@
   }
   .hero-title em { font-style: italic; color: var(--accent); }
   .hero-title-row2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-  .hero-cta-block { display: flex; gap: 1rem; align-items: center; padding-bottom: 0.6rem; flex-shrink: 0; }
   .hero-kicker {
     font-family: var(--display); font-style: italic;
     font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--muted);
     margin-top: 1rem; max-width: 640px;
   }
-
-  /* ── TICKER ── */
-  .ticker {
-    background: var(--ink); color: rgba(255,255,255,0.7);
-    padding: 0.8rem 0; overflow: hidden; white-space: nowrap;
-  }
-  .ticker-inner {
-    display: inline-flex; gap: 4rem;
-    animation: ticker 22s linear infinite;
-    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
-  }
-  .ticker-inner span { display: inline-flex; align-items: center; gap: 4rem; }
-  .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); display: inline-block; opacity: 0.7; }
-  .ticker-dot-b { background: var(--accent2); }
-  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* ── FEATURED ── */
   .featured {
@@ -136,25 +106,6 @@
   .upcoming-details { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; line-height: 1.7; }
   .upcoming-arrow { color: var(--muted); font-size: 1rem; transition: transform 0.2s; }
   .upcoming-row:hover .upcoming-arrow { transform: translateX(4px); color: var(--text); }
-
-  /* ── WHAT MAKES IT DIFFERENT ── */
-  .diff-section { padding: 2rem 2rem; border-bottom: 1px solid var(--border); }
-  .diff-heading {
-    font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.5rem);
-    font-weight: 300; line-height: 1.1; margin: 0.75rem 0 2.5rem;
-  }
-  .diff-statement {
-    padding: 2rem 0; border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: 4rem 1fr; gap: 1.5rem; align-items: baseline;
-  }
-  .diff-statement:last-child { border-bottom: 1px solid var(--border); }
-  .diff-num { font-family: var(--display); font-size: 1rem; color: var(--accent); font-style: italic; }
-  .diff-statement:nth-of-type(2) .diff-num { color: var(--accent2); }
-  .diff-statement-heading {
-    font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-weight: 300; margin-bottom: 0.5rem;
-  }
-  .diff-statement-text { font-size: 0.9rem; color: var(--muted); line-height: 1.8; max-width: 520px; }
 
   /* ── THE LIVE FEEDBACK IDEA ── */
   .idea-section { padding: 2rem 2rem; border-bottom: 1px solid var(--border); background: var(--surface); }
@@ -237,7 +188,6 @@
 
   @media (max-width: 900px) {
     .hero { padding: 0 1.5rem; padding-top: 5rem; }
-    .hero-tagline { display: none; }
     .hero-title { font-size: clamp(3.5rem, 16vw, 8rem); }
     .featured { padding: 4rem 1.5rem; }
     .featured-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -248,8 +198,7 @@
     .upcoming-row { grid-template-columns: 3rem 1fr auto; }
     .upcoming-details { display: none; }
     .upcoming-row:hover { padding-left: 0.75rem; }
-    .diff-section, .idea-section { padding: 4rem 1.5rem; }
-    .diff-statement { grid-template-columns: 1fr; gap: 0.5rem; }
+    .idea-section { padding: 4rem 1.5rem; }
     .dark-band { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
     .home-contact { grid-template-columns: 1fr; }
     .home-contact-left { padding: 5rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
@@ -261,34 +210,15 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-top">
-    <p class="hero-eyebrow">{{ homepage.hero_eyebrow }}</p>
-    <p class="hero-tagline">{{ homepage.hero_tagline|linebreaksbr }}</p>
-  </div>
   <div class="hero-title-block">
     <div class="hero-title-row2">
       <h1 class="hero-title">
         Sound becomes <em>image</em>. Light becomes part of the performance.
       </h1>
-      <div class="hero-cta-block">
-        <a href="/productions/" class="btn">View Editions</a>
-      </div>
     </div>
     {% if homepage.hero_kicker %}<p class="hero-kicker">{{ homepage.hero_kicker }}</p>{% endif %}
   </div>
 </section>
-
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">
-    <span>
-      Sound &nbsp;<span class="ticker-dot"></span>&nbsp; Light &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Image &nbsp;<span class="ticker-dot"></span>&nbsp; Performance &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Made to Exist Once &nbsp;<span class="ticker-dot"></span>&nbsp; Live Feedback &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Never Repeated &nbsp;<span class="ticker-dot"></span>&nbsp; Collision &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp;
-    </span>
-    <span>
-      Sound &nbsp;<span class="ticker-dot"></span>&nbsp; Light &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Image &nbsp;<span class="ticker-dot"></span>&nbsp; Performance &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Made to Exist Once &nbsp;<span class="ticker-dot"></span>&nbsp; Live Feedback &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp; Never Repeated &nbsp;<span class="ticker-dot"></span>&nbsp; Collision &nbsp;<span class="ticker-dot ticker-dot-b"></span>&nbsp;
-    </span>
-  </div>
-</div>
 
 <!-- FEATURED UPCOMING -->
 {% if featured %}
@@ -352,33 +282,6 @@
   </div>
 </section>
 {% endif %}
-
-<!-- WHAT MAKES IT DIFFERENT -->
-<section class="diff-section">
-  <p class="section-label">What Makes It Different</p>
-  <h2 class="diff-heading">{{ homepage.diff_heading }}</h2>
-  <div class="diff-statement">
-    <span class="diff-num">01</span>
-    <div>
-      <h3 class="diff-statement-heading">{{ homepage.stmt1_heading }}</h3>
-      <p class="diff-statement-text">{{ homepage.stmt1_text }}</p>
-    </div>
-  </div>
-  <div class="diff-statement">
-    <span class="diff-num">02</span>
-    <div>
-      <h3 class="diff-statement-heading">{{ homepage.stmt2_heading }}</h3>
-      <p class="diff-statement-text">{{ homepage.stmt2_text }}</p>
-    </div>
-  </div>
-  <div class="diff-statement">
-    <span class="diff-num">03</span>
-    <div>
-      <h3 class="diff-statement-heading">{{ homepage.stmt3_heading }}</h3>
-      <p class="diff-statement-text">{{ homepage.stmt3_text }}</p>
-    </div>
-  </div>
-</section>
 
 <!-- THE LIVE FEEDBACK IDEA -->
 <section class="idea-section">
