@@ -108,14 +108,18 @@
   .upcoming-row:hover .upcoming-arrow { transform: translateX(4px); color: var(--text); }
 
   /* ── THE LIVE FEEDBACK IDEA ── */
-  .idea-section { padding: 2rem 2rem; border-bottom: 1px solid var(--border); background: var(--surface); }
-  .idea-heading {
-    font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3.5rem);
-    font-weight: 300; line-height: 1.1; margin: 0.75rem 0 1.5rem;
+  .idea-section {
+    padding: 2rem 2rem; border-bottom: 1px solid var(--border); background: var(--surface);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
   }
-  .idea-body { font-size: 1rem; color: var(--muted); line-height: 1.9; max-width: 560px; }
+  .idea-heading {
+    font-family: var(--display); font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1; margin: 0.75rem 0 0;
+  }
+  .idea-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .idea-body { font-size: 1rem; color: var(--muted); line-height: 1.9; max-width: 520px; }
   .idea-body p { margin-bottom: 0.6rem; }
-  .idea-actions { margin-top: 2rem; }
+  .idea-actions { margin-top: 0; }
 
   /* ── DARK BAND ── */
   .dark-band {
@@ -198,7 +202,7 @@
     .upcoming-row { grid-template-columns: 3rem 1fr auto; }
     .upcoming-details { display: none; }
     .upcoming-row:hover { padding-left: 0.75rem; }
-    .idea-section { padding: 4rem 1.5rem; }
+    .idea-section { grid-template-columns: 1fr; gap: 1.5rem; padding: 4rem 1.5rem; }
     .dark-band { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
     .home-contact { grid-template-columns: 1fr; }
     .home-contact-left { padding: 5rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
@@ -285,14 +289,18 @@
 
 <!-- THE LIVE FEEDBACK IDEA -->
 <section class="idea-section">
-  <p class="section-label">The Live Feedback Idea</p>
-  <h2 class="idea-heading">{{ homepage.idea_heading }}</h2>
-  <div class="idea-body">{{ homepage.idea_body|linebreaks }}</div>
-  {% if homepage.idea_button_text %}
-  <div class="idea-actions">
-    <a href="{{ homepage.idea_button_url|default:'/about/' }}" class="btn">{{ homepage.idea_button_text }}</a>
+  <div>
+    <p class="section-label">The Live Feedback Idea</p>
+    <h2 class="idea-heading">{{ homepage.idea_heading }}</h2>
   </div>
-  {% endif %}
+  <div class="idea-right">
+    <div class="idea-body">{{ homepage.idea_body|linebreaks }}</div>
+    {% if homepage.idea_button_text %}
+    <div class="idea-actions">
+      <a href="{{ homepage.idea_button_url|default:'/about/' }}" class="btn">{{ homepage.idea_button_text }}</a>
+    </div>
+    {% endif %}
+  </div>
 </section>
 
 <!-- DARK BAND -->

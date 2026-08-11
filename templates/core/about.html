@@ -272,7 +272,7 @@
 <section class="founders">
   <div class="founders-marker">
     <p class="section-label" style="margin-bottom: auto;">Founder</p>
-    <div class="founders-index">01</div>
+    <div class="founders-index">{% if founders %}{{ founders.0.name|first }}{% else %}A{% endif %}</div>
   </div>
   <div class="founders-body">
     <div class="founders-grid">
