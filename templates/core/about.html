@@ -61,11 +61,24 @@
   .story-text p + p { margin-top: 1.5rem; }
 
   /* ── FOUNDERS ── */
-  .founders { padding: 2rem 2.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .founders-grid { display: grid; grid-template-columns: 1fr; }
+  .founders {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 280px 1fr;
+  }
+  .founders-marker {
+    padding: 1.5rem 2rem; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 260px;
+  }
+  .founders-index {
+    font-family: var(--display); font-size: 5rem; font-weight: 300;
+    font-style: italic; color: var(--accent); line-height: 1;
+  }
+  .founders-body { padding: 1.5rem 2.5rem; display: flex; align-items: center; }
+  .founders-grid { display: grid; grid-template-columns: 1fr; width: 100%; }
   .founder-card {
     display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: start;
-    max-width: 640px; margin-top: 1.25rem;
+    max-width: 560px; margin: 0;
   }
   .founder-photo {
     aspect-ratio: 3/4; background: var(--surface); overflow: hidden;
@@ -184,7 +197,13 @@
     .about-story { grid-template-columns: 1fr; }
     .about-story-sidebar { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; gap: 2rem; }
     .about-story-body { padding: 3rem 1.5rem; }
-    .founders { padding: 3rem 1.5rem; }
+    .founders { grid-template-columns: 1fr; }
+    .founders-marker {
+      padding: 2rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border);
+      flex-direction: row; align-items: center; justify-content: space-between; min-height: auto;
+    }
+    .founders-index { font-size: 3rem; }
+    .founders-body { padding: 3rem 1.5rem; }
     .founder-card { grid-template-columns: 1fr; max-width: 320px; }
     .founder-photo { max-width: 200px; }
     .values-grid { grid-template-columns: 1fr; }
@@ -251,34 +270,39 @@
 </section>
 
 <section class="founders">
-  <p class="section-label">Founder</p>
-  <div class="founders-grid">
-    {% if founders %}
-      {% for founder in founders %}
-      <div class="founder-card">
-        <div class="founder-photo">
-          {% if founder.photo %}
-            <img src="{{ founder.photo.url }}" alt="{{ founder.name }}">
-          {% else %}
-            <div class="founder-photo-placeholder">A</div>
+  <div class="founders-marker">
+    <p class="section-label" style="margin-bottom: auto;">Founder</p>
+    <div class="founders-index">01</div>
+  </div>
+  <div class="founders-body">
+    <div class="founders-grid">
+      {% if founders %}
+        {% for founder in founders %}
+        <div class="founder-card">
+          <div class="founder-photo">
+            {% if founder.photo %}
+              <img src="{{ founder.photo.url }}" alt="{{ founder.name }}">
+            {% else %}
+              <div class="founder-photo-placeholder">A</div>
+            {% endif %}
+          </div>
+          <h2 class="founder-name">{{ founder.name }}</h2>
+          <p class="founder-role">{{ founder.role }}</p>
+          <div class="founder-bio">{{ founder.bio|linebreaks }}</div>
+          {% if founder.website %}
+          <a href="{{ founder.website }}" class="founder-link" target="_blank" rel="noopener">Website ↗</a>
           {% endif %}
         </div>
-        <h2 class="founder-name">{{ founder.name }}</h2>
-        <p class="founder-role">{{ founder.role }}</p>
-        <div class="founder-bio">{{ founder.bio|linebreaks }}</div>
-        {% if founder.website %}
-        <a href="{{ founder.website }}" class="founder-link" target="_blank" rel="noopener">Website ↗</a>
-        {% endif %}
-      </div>
-      {% endfor %}
-    {% else %}
-      <div class="founder-card">
-        <div class="founder-photo"><div class="founder-photo-placeholder">A</div></div>
-        <h2 class="founder-name">Amir Parsa</h2>
-        <p class="founder-role">Lighting Designer &amp; Artist</p>
-        <p class="founder-bio">Creator of Live Feedback, an experimental audio-visual space where sound, light, image, and performance are allowed to collide.</p>
-      </div>
-    {% endif %}
+        {% endfor %}
+      {% else %}
+        <div class="founder-card">
+          <div class="founder-photo"><div class="founder-photo-placeholder">A</div></div>
+          <h2 class="founder-name">Amir Parsa</h2>
+          <p class="founder-role">Lighting Designer &amp; Artist</p>
+          <p class="founder-bio">Creator of Live Feedback, an experimental audio-visual space where sound, light, image, and performance are allowed to collide.</p>
+        </div>
+      {% endif %}
+    </div>
   </div>
 </section>
 

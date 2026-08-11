@@ -114,7 +114,7 @@ class HomePage(models.Model):
 
 class AboutPage(models.Model):
     # Header
-    header_quote = models.CharField(max_length=300, default='"Sound becomes image. Light becomes part of the performance."')
+    header_quote = models.CharField(max_length=300, default='"Let there be light."')
     header_intro = models.TextField(blank=True, default='Live Feedback is an experimental audio-visual space created by lighting designer and artist Amir Parsa, where sound, image, light, and performance are allowed to collide.')
 
     # Stats
