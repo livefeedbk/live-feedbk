@@ -212,7 +212,7 @@
 <header class="about-header">
   <div class="about-header-left">
     <p class="section-label" style="margin-bottom: auto;">About</p>
-    <h1 class="about-title">Amir<br><em>Parsa</em></h1>
+    <h1 class="about-title">Live<br><em>Feedback</em></h1>
   </div>
   <div class="about-header-right">
     <blockquote class="about-header-quote">{{ about_page.header_quote }}</blockquote>
@@ -236,12 +236,13 @@
     </div>
   </div>
   <div class="about-story-body">
-    <p class="section-label">The Practice</p>
+    <p class="section-label">About the Series</p>
     <div class="story-text">{{ about_page.story_body|linebreaks }}</div>
   </div>
 </section>
 
 <section class="founders">
+  <p class="section-label" style="padding: 1.25rem 2rem 0;">Founder</p>
   <div class="founders-grid">
     {% if founders %}
       {% for founder in founders %}
