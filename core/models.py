@@ -126,7 +126,7 @@ class AboutPage(models.Model):
     stat3_label = models.CharField(max_length=100, default='Two Nights Alike')
 
     # Story
-    story_body = models.TextField(blank=True, default='Live Feedback is an experimental audio-visual space where sound, image, light, and performance are allowed to collide. An experimental audio-visual space where sound, light, image, and performance come together in ways that can’t be repeated.\n\nCreated by lighting designer and artist Amir Parsa, each edition of Feedback unfolds as a live, unrepeatable performance — sound becomes image, light becomes part of the performance itself, momentary and impossible to stage the same way twice.\n\nFeedback isn’t a fixed production. It’s a recurring experiment, held in different spaces, at different times, always made to exist once.')
+    story_body = models.TextField(blank=True, default='Live Feedback is an experimental audio-visual space where sound, image, light, and performance are allowed to collide — brought together in ways that can’t be repeated.\n\nEach edition unfolds as a live, unrepeatable performance: sound becomes image, light becomes part of the performance itself, momentary and impossible to stage the same way twice.\n\nFeedback isn’t a fixed production. It’s a recurring experiment, held in different spaces, at different times, always made to exist once.')
 
     # Values
     value1_label = models.CharField(max_length=100, default='One Night Only')

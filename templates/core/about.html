@@ -60,49 +60,37 @@
   .story-text { font-size: 0.95rem; color: var(--muted); line-height: 2; max-width: 620px; }
   .story-text p + p { margin-top: 1.5rem; }
 
-  /* ── LAND ACK ── */
-  .land-ack {
-    padding: 1.25rem 2rem;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-  }
-  .land-ack-text {
-    font-size: 0.82rem; color: var(--muted); line-height: 1.9; max-width: 700px;
-    border-left: 2px solid var(--accent); padding-left: 1.25rem;
-  }
-
   /* ── FOUNDERS ── */
-  .founders { border-bottom: 1px solid var(--border); }
+  .founders { padding: 2rem 2.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
   .founders-grid { display: grid; grid-template-columns: 1fr; }
   .founder-card {
-    padding: 2.5rem 2rem;
-    max-width: 340px; margin: 0 auto;
+    display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: start;
+    max-width: 640px; margin-top: 1.25rem;
   }
   .founder-photo {
     aspect-ratio: 3/4; background: var(--surface); overflow: hidden;
-    margin-bottom: 1.25rem;
   }
   .founder-photo img { width: 100%; height: 100%; object-fit: cover; }
   .founder-photo-placeholder {
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--display); font-size: 7rem; font-weight: 300;
+    font-family: var(--display); font-size: 3.5rem; font-weight: 300;
     font-style: italic; color: var(--border);
   }
   .founder-name {
-    font-family: var(--display); font-size: clamp(2rem, 3.5vw, 3rem);
+    font-family: var(--display); font-size: clamp(1.6rem, 2.8vw, 2.2rem);
     font-weight: 300; line-height: 1; margin-bottom: 0.4rem;
   }
   .founder-role {
-    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 1.25rem;
-    padding-bottom: 1.25rem; border-bottom: 1px solid var(--border);
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.9rem;
+    padding-bottom: 0.9rem; border-bottom: 1px solid var(--border);
   }
-  .founder-bio { font-size: 0.88rem; color: var(--muted); line-height: 1.9; }
-  .founder-bio p + p { margin-top: 1rem; }
+  .founder-bio { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+  .founder-bio p + p { margin-top: 0.8rem; }
   .founder-link {
-    display: inline-block; margin-top: 1rem;
-    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    display: inline-block; margin-top: 0.8rem;
+    font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--accent); text-decoration: none; transition: opacity 0.2s;
   }
   .founder-link:hover { opacity: 0.7; }
@@ -196,9 +184,9 @@
     .about-story { grid-template-columns: 1fr; }
     .about-story-sidebar { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; gap: 2rem; }
     .about-story-body { padding: 3rem 1.5rem; }
-    .land-ack { padding: 2rem 1.5rem; }
-    .founders-grid { grid-template-columns: 1fr; }
-    .founder-card { border-right: none; border-bottom: 1px solid var(--border); padding: 3rem 1.5rem; }
+    .founders { padding: 3rem 1.5rem; }
+    .founder-card { grid-template-columns: 1fr; max-width: 320px; }
+    .founder-photo { max-width: 200px; }
     .values-grid { grid-template-columns: 1fr; }
     .value-item { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding: 2rem 1.5rem; }
     .value-item:first-child { border-top: none; }
@@ -241,8 +229,29 @@
   </div>
 </section>
 
+<section class="about-values">
+  <h2 class="values-heading">The<br><em>Collision</em></h2>
+  <div class="values-grid">
+    <div class="value-item">
+      <div class="value-num">01</div>
+      <p class="value-label">{{ about_page.value1_label }}</p>
+      <p class="value-text">{{ about_page.value1_text }}</p>
+    </div>
+    <div class="value-item">
+      <div class="value-num">02</div>
+      <p class="value-label">{{ about_page.value2_label }}</p>
+      <p class="value-text">{{ about_page.value2_text }}</p>
+    </div>
+    <div class="value-item">
+      <div class="value-num">03</div>
+      <p class="value-label">{{ about_page.value3_label }}</p>
+      <p class="value-text">{{ about_page.value3_text }}</p>
+    </div>
+  </div>
+</section>
+
 <section class="founders">
-  <p class="section-label" style="padding: 1.25rem 2rem 0;">Founder</p>
+  <p class="section-label">Founder</p>
   <div class="founders-grid">
     {% if founders %}
       {% for founder in founders %}
@@ -295,27 +304,6 @@
   </div>
 </section>
 {% endif %}
-
-<section class="about-values">
-  <h2 class="values-heading">The<br><em>Collision</em></h2>
-  <div class="values-grid">
-    <div class="value-item">
-      <div class="value-num">01</div>
-      <p class="value-label">{{ about_page.value1_label }}</p>
-      <p class="value-text">{{ about_page.value1_text }}</p>
-    </div>
-    <div class="value-item">
-      <div class="value-num">02</div>
-      <p class="value-label">{{ about_page.value2_label }}</p>
-      <p class="value-text">{{ about_page.value2_text }}</p>
-    </div>
-    <div class="value-item">
-      <div class="value-num">03</div>
-      <p class="value-label">{{ about_page.value3_label }}</p>
-      <p class="value-text">{{ about_page.value3_text }}</p>
-    </div>
-  </div>
-</section>
 
 <section class="about-cta">
   <h2 class="about-cta-heading">{{ about_page.cta_heading }}</h2>
